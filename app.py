@@ -76,19 +76,16 @@ def load_model():
     ) as f:
         features = json.load(f)
 
-    return features
-
     # Load threshold
     with open(
         os.path.join(MODEL_DIR, "threshold.json"),
         "r"
     ) as f:
-
         threshold_data = json.load(f)
 
     threshold = threshold_data["threshold"]
 
-
+    return features, threshold
     # Load scaler
     scaler = joblib.load(
         os.path.join(
