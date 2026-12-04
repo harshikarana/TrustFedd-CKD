@@ -61,8 +61,10 @@ class CKDModel(nn.Module):
 # LOAD MODEL FILES
 # ============================================================
 
-MODEL_DIR = "trustfed_ckd_model"
+# LOAD MODEL FILES
+# ======================================================
 
+MODEL_DIR = "trustfed_ckd_model"
 
 @st.cache_resource
 def load_model():
@@ -72,9 +74,9 @@ def load_model():
         os.path.join(MODEL_DIR, "features.json"),
         "r"
     ) as f:
-
         features = json.load(f)
 
+    return features
 
     # Load threshold
     with open(
